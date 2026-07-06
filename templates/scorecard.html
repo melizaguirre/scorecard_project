@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Scorecard de Empresa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>Scorecard de Empresa</h1>
+        <p class="subtitle">Evaluación de competitividad en contrataciones públicas</p>
+      </div>
+      <div class="score-box">
+        <span class="score-label">Score</span>
+        <span class="score-value">{{ score_final }}</span>
+      </div>
+    </header>
+
+    <section class="company-card">
+      <h2>{{ empresa_nombre }}</h2>
+      <p><strong>RTN:</strong> {{ rtn }}</p>
+      <p><strong>Sector principal:</strong> {{ sector_principal }}</p>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-title">Procesos</span>
+        <span class="metric-value">{{ num_procesos }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Monto total</span>
+        <span class="metric-value">L {{ monto_total }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Monto promedio</span>
+        <span class="metric-value">L {{ monto_promedio }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Promedio mercado</span>
+        <span class="metric-value">L {{ promedio_monto }}</span>
+      </div>
+    </section>
+
+    <section class="comparison-section">
+      <h3>Comparación con el mercado</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Empresa</th>
+            <th>Mercado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Procesos</td>
+            <td>{{ num_procesos }}</td>
+            <td>{{ promedio_procesos }}</td>
+          </tr>
+          <tr>
+            <td>Monto promedio</td>
+            <td>L {{ monto_promedio }}</td>
+            <td>L {{ promedio_monto }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sector-section">
+      <h3>Top sectores</h3>
+      <ul>
+        {% for sector, cantidad in top_sectores %}
+          <li><strong>{{ sector }}</strong> — {{ cantidad }} procesos</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="insight-section">
+      <h3>Insight principal</h3>
+      <p>{{ insight }}</p>
+    </section>
+
+    <footer class="footer">
+      <p>Reporte generado automáticamente a partir de datos abiertos de contratación pública.</p>
+    </footer>
+  </div>
+</body>
+</html>
